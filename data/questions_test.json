@@ -1,0 +1,42 @@
+[
+    {
+        "id": "Q01",
+        "question": "Quels sont les trois niveaux de validation des données avant intégration à la plateforme nationale ?"
+    },
+    {
+        "id": "Q02",
+        "question": "Quel est le budget TIC de la région Kara et comment est-il réparti par poste ?"
+    },
+    {
+        "id": "Q03",
+        "question": "Combien de services administratifs ont été numérisés en 2023 et dans quelles régions ?"
+    },
+    {
+        "id": "Q04",
+        "question": "Quelle est la composition minimale d'une Cellule Numérique Régionale ?"
+    },
+    {
+        "id": "Q05",
+        "question": "Quel est le taux de satisfaction des usagers en 2023 et pourquoi est-il en dessous de l'objectif ?"
+    },
+    {
+        "id": "Q06",
+        "question": "Quels formats de données sont acceptés dans la couche Bronze de la plateforme ?"
+    },
+    {
+        "id": "Q07",
+        "question": "Quelles sont les difficultés de connectivité rencontrées dans les régions Kara et Savanes ?"
+    },
+    {
+        "id": "Q08",
+        "question": "Quel est le calendrier de déploiement des CNR dans les directions régionales ?"
+    },
+    {
+        "id": "Q09",
+        "question": "Quelles mesures de sécurité sont prévues pour les données à caractère personnel ?"
+    },
+    {
+        "id": "Q10",
+        "question": "Quels sont les objectifs prioritaires pour 2024, notamment concernant le chatbot RAG ?"
+    }
+]

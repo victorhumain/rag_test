@@ -1,0 +1,74 @@
+[
+    {
+        "id": "Q01",
+        "question": "Quels sont les trois niveaux de validation des données avant intégration à la plateforme nationale ?",
+        "relevant_sources": [
+            {"source": "note_cadrage_services_numeriques.pdf", "section": "Article 9", "keywords": ["validation", "niveau 1", "niveau 2", "niveau 3", "contrôle automatique"]}
+        ]
+    },
+    {
+        "id": "Q02",
+        "question": "Quel est le budget TIC de la région Kara et comment est-il réparti par poste ?",
+        "relevant_sources": [
+            {"source": "note_cadrage_services_numeriques.pdf", "section": "Annexe B", "keywords": ["Kara", "équipement", "licences", "formation", "connectivité", "maintenance"]}
+        ]
+    },
+    {
+        "id": "Q03",
+        "question": "Combien de services administratifs ont été numérisés en 2023 et dans quelles régions ?",
+        "relevant_sources": [
+            {"source": "rapport_activite_2023.pdf", "section": "3.2", "keywords": ["115 services", "Maritime", "Plateaux", "Centrale"]},
+            {"source": "rapport_activite_2023.pdf", "section": "Synthèse", "keywords": ["115 services", "taux de réalisation"]}
+        ]
+    },
+    {
+        "id": "Q04",
+        "question": "Quelle est la composition minimale d'une Cellule Numérique Régionale ?",
+        "relevant_sources": [
+            {"source": "note_cadrage_services_numeriques.pdf", "section": "Article 4", "keywords": ["responsable numérique", "administrateur de données", "analyste", "technicien"]}
+        ]
+    },
+    {
+        "id": "Q05",
+        "question": "Quel est le taux de satisfaction des usagers en 2023 et pourquoi est-il en dessous de l'objectif ?",
+        "relevant_sources": [
+            {"source": "rapport_activite_2023.pdf", "section": "4", "keywords": ["71%", "75%", "connectivité", "temps de réponse"]}
+        ]
+    },
+    {
+        "id": "Q06",
+        "question": "Quels formats de données sont acceptés dans la couche Bronze de la plateforme ?",
+        "relevant_sources": [
+            {"source": "note_cadrage_services_numeriques.pdf", "section": "Article 11", "keywords": ["CSV", "UTF-8", "Excel", "JSON", "GeoJSON", "Bronze"]}
+        ]
+    },
+    {
+        "id": "Q07",
+        "question": "Quelles sont les difficultés de connectivité rencontrées dans les régions Kara et Savanes ?",
+        "relevant_sources": [
+            {"source": "rapport_activite_2023.pdf", "section": "5.1", "keywords": ["2 Mbps", "10 Mbps", "fibre optique", "Kara", "Savanes"]},
+            {"source": "rapport_activite_2023.pdf", "section": "2", "keywords": ["couverture 4G", "63%"]}
+        ]
+    },
+    {
+        "id": "Q08",
+        "question": "Quel est le calendrier de déploiement des CNR dans les directions régionales ?",
+        "relevant_sources": [
+            {"source": "note_cadrage_services_numeriques.pdf", "section": "Article 15", "keywords": ["T1 2024", "T2 2024", "T3 2024", "T4 2024", "Maritime", "Plateaux", "Centrale", "Kara", "Savanes"]}
+        ]
+    },
+    {
+        "id": "Q09",
+        "question": "Quelles mesures de sécurité sont prévues pour les données à caractère personnel ?",
+        "relevant_sources": [
+            {"source": "note_cadrage_services_numeriques.pdf", "section": "Article 13", "keywords": ["TLS", "AES-256", "pseudonymisation", "RLS", "journalisation"]}
+        ]
+    },
+    {
+        "id": "Q10",
+        "question": "Quels sont les objectifs prioritaires pour 2024, notamment concernant le chatbot RAG ?",
+        "relevant_sources": [
+            {"source": "rapport_activite_2023.pdf", "section": "6", "keywords": ["chatbot", "RAG", "pgvector", "Nextcloud", "OpenMetadata", "data contracts", "520 millions"]}
+        ]
+    }
+]
