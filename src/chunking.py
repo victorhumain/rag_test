@@ -7,6 +7,7 @@ Chaque chunk doit avoir des métadonnées (source, page, section, type).
 
 from pathlib import Path
 import json
+import uuid
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 OUTPUT_DIR = DATA_DIR / "output"
@@ -21,7 +22,7 @@ def load_extracted_text() -> list[dict]:
         return json.load(f)
 
 
-def chunk_documents(pages: list[dict]) -> list[dict]:
+def chunk_documents(pages: list[dict],chunk_size:int=1000, overlap:int = 200) -> list[dict]:
     """Découpe les pages en chunks avec métadonnées.
 
     Chaque chunk doit contenir :
@@ -38,7 +39,57 @@ def chunk_documents(pages: list[dict]) -> list[dict]:
     - Le traitement des tableaux
     - Le découpage par structure (articles, sections) vs par taille
     """
-    raise NotImplementedError("À implémenter")
+    chunks = []
+    for p in pages:
+        source_name = p.get("source", "unknown")
+        page_num = p.get("page", 0)
+        text_content = p.get("text", p.get("content", ""))
+        content_type = p.get("type", "text")
+        section = p.get("section", "Non classé")
+
+        text_content = text_content.strip()
+        if not text_content:
+            continue
+
+        if content_type == "table":
+            chunks.append({
+                "chunk_id": f"{source_name[:3].upper()}-{uuid.uuid4().hex[:6]}",
+                "source": source_name,
+                "page": page_num,
+                "section": section if section != "Non classé" else "Tableau",
+                "content_type": "tableau",
+                "text": text_content
+            })
+            continue 
+
+        if len(text_content) <= chunk_size:
+            chunks.append({
+                "chunk_id": f"{source_name[:3].upper()}-{uuid.uuid4().hex[:6]}",
+                "source": source_name,
+                "page": page_num,
+                "section": section,
+                "content_type": "texte",
+                "text": text_content
+            })
+        else:
+            start = 0
+            while start < len(text_content):
+                end = start + chunk_size
+                chunk_text = text_content[start:end]
+                
+                if len(chunk_text.strip()) > 50:
+                    chunks.append({
+                        "chunk_id": f"{source_name[:3].upper()}-{uuid.uuid4().hex[:6]}",
+                        "source": source_name,
+                        "page": page_num,
+                        "section": section,
+                        "content_type": "texte",
+                        "text": chunk_text
+                    })
+                
+                start += (chunk_size - overlap)
+                
+    return chunks          
 
 
 def run() -> list[dict]:

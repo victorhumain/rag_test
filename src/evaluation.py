@@ -46,8 +46,22 @@ def is_chunk_relevant(chunk: dict, reference: dict) -> bool:
         chunk: dict avec clés source, text, section, etc.
         reference: dict avec clés source, section, keywords
     """
-    raise NotImplementedError("À implémenter")
+    chunk_text = chunk.get("text", chunk.get("content", "")).lower()
+    chunk_source = chunk.get("source", "")
+    chunk_section = str(chunk.get("section", "")).lower()
 
+    for ref_source in reference.get("relevant_sources", []):
+        if chunk_source == ref_source.get("source"):
+            
+            keywords = ref_source.get("keywords", [])
+            found_kws = [kw for kw in keywords if kw.lower() in chunk_text]
+            
+            ref_section = str(ref_source.get("section", "")).lower()
+            
+            if chunk_section == ref_section or len(found_kws) >= max(1, len(keywords) // 2):
+                return True
+                
+    return False
 
 def compute_recall_at_k(
     search_results: list[dict],
@@ -64,8 +78,36 @@ def compute_recall_at_k(
         - recall_at_5: float (moyenne sur toutes les questions)
         - per_question: list de dicts avec id, question, recall, relevant_found, relevant_total
     """
-    raise NotImplementedError("À implémenter")
+    per_question_metrics = []
+    total_recall = 0
 
+    ref_map = {ref["id"]: ref for ref in references}
+
+    for res in search_results:
+        q_id = res["id"]
+        if q_id not in ref_map:
+            continue
+            
+        ref = ref_map[q_id]
+        top_k_chunks = res.get("results", [])[:k]
+        
+        is_found = any(is_chunk_relevant(c, ref) for c in top_k_chunks)
+        recall = 1.0 if is_found else 0.0
+        
+        per_question_metrics.append({
+            "id": q_id,
+            "question": res["question"],
+            "recall": recall,
+            "status": "TROUVÉ" if is_found else "NON TROUVÉ"
+        })
+        total_recall += recall
+
+    avg_recall = total_recall / len(per_question_metrics) if per_question_metrics else 0
+
+    return {
+        "recall_at_5": avg_recall,
+        "per_question": per_question_metrics
+    }
 
 def run() -> dict:
     """Point d'entrée : calcule et exporte les métriques."""
